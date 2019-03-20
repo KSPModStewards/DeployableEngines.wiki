@@ -3,7 +3,7 @@ Deployable Engines is a plugin that mod authors can use to manage engines that n
 # ModuleDeployableEngine
 This module provides a simple interface to play an animation before igniting an engine. Note that this module shares an animation between states if used in a `MultiModeEngine` - the animation will not play again when switching between modes. 
 ## Setup
-Simply add the ModuleDeployableEngine block to the config. The part should contain an animation that starts in the 'closed' state. 
+Simply add the ModuleDeployableEngine block to the config. The part should contain an animation that starts in the 'closed' state. The part should also contain an engine - it must use `ModuleEnginesFX`, not the legacy `ModuleEngines`.
 
 ## Fields
 
@@ -27,7 +27,9 @@ MODULE
 # ModuleMultiStateEngine
 This module provides a way to change the animated state of part between engine modes. The part will be animated between the two states. 
 ## Setup
-Simply add the ModuleMultiStateEngineblock to the config. The part should contain an animation.
+Simply add the `ModuleMultiStateEngine` block to the config. The part should also contain a `MultiModeEngine` module and two engines - both must use `ModuleEnginesFX`, not the legacy `ModuleEngines`.
+
+The part should also contain an animation.
 
 ## Fields
 
