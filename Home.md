@@ -49,3 +49,29 @@ MODULE
 	EngineIDAtTimeZero = AirBreathing
 }
 ```
+
+
+# ModuleAdvancedLookAtConstraint
+A version of the basic `FXModuleLookConstraint` with the addition of better viewing vector handling. Tries (mostly successfully) to ensure a constrained object's `up` vector (green transform in unity) matches the `up` vector of the target object, which resolves problems with things like almost vertical/vertical gimbal actuators
+
+## Setup
+replace the `FXModuleLookConstraint`'s `name` field with `ModuleAdvancedLookAtConstraint` in the config. Use identically to the old one.
+
+## Examples
+
+```
+MODULE
+{
+	name = ModuleAdvancedLookAtConstraint
+	CONSTRAINLOOKFX
+	{
+		targetName = HecateCylUpper001
+		rotatorsName = HecateCylLower001
+	}
+	CONSTRAINLOOKFX
+	{
+		targetName = HecateCylUpper002
+		rotatorsName = HecateCylLower002
+	}
+}
+```
